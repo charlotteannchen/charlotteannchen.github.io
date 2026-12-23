@@ -1,0 +1,11 @@
+main:
+  - title: Publications
+    url: /publications/
+  - title: Projects
+    url: /portfolio/
+  - title: Experience
+    url: /experience/
+  - title: Education
+    url: /education/
+  - title: CV
+    url: /cv/
