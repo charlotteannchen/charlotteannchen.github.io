@@ -1,0 +1,91 @@
+---
+layout: default
+---
+<main class="academic-home">
+  <section class="home-hero" aria-labelledby="profile-name">
+    <div class="home-wrap home-hero-grid">
+      <div class="home-portrait">
+        <img src="{{ '/images/Profile.jpg' | relative_url }}" alt="Pei-An Charlotte Chen" fetchpriority="high" width="256" height="256">
+      </div>
+      <div class="home-intro">
+        <p class="home-kicker">AI Engineer · Embodied AI Researcher</p>
+        <h1 id="profile-name">{{ site.author.name | escape }}</h1>
+        <div class="home-socials" aria-label="Profile links">
+          <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
+          <a href="{{ site.author.googlescholar }}"><i class="ai ai-google-scholar" aria-hidden="true"></i> Scholar</a>
+          <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
+        <div class="home-bio">{{ content }}</div>
+      </div>
+    </div>
+  </section>
+  <section class="home-band home-tint" aria-labelledby="interests-title">
+    <div class="home-wrap">
+      <h2 id="interests-title">Research Interests</h2>
+      <div class="home-interests">
+        {% for item in site.data.home_profile.interests %}
+        <article><h3>{{ item.title | escape }}</h3><p>{{ item.description | escape }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="home-band" aria-labelledby="timeline-title">
+    <div class="home-wrap">
+      <h2 id="timeline-title">Timeline</h2>
+      <div class="home-timeline">
+        {% for item in site.data.home_profile.timeline %}
+        <article class="home-timeline-item">
+          <div class="home-timeline-meta">
+            <span class="home-date">{{ item.date | escape }}</span>
+            <span class="home-initials" aria-hidden="true">{{ item.short | escape }}</span>
+          </div>
+          <div class="home-timeline-body">
+            <h3>{{ item.role | escape }}</h3>
+            <p class="home-org">{{ item.organization | escape }}</p>
+            <p>{{ item.description | escape }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="home-band home-tint" aria-labelledby="publications-title">
+    <div class="home-wrap">
+      <div class="home-section-head"><h2 id="publications-title">Publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+      {% for post in site.publications reversed %}
+      <article class="home-paper">
+        <p class="home-venue">{{ post.venue | escape }} · {{ post.date | date: '%Y' }}</p>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.authors %}<p>{{ post.authors | escape }}</p>{% endif %}
+        <p>{{ post.excerpt | strip_html }}</p>
+        <div class="home-paper-links">
+          {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
+          {% if post.project_url %}<a href="{{ post.project_url }}">Project</a>{% endif %}
+          {% if post.code_url %}<a href="{{ post.code_url }}">Code</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="home-band" aria-labelledby="projects-title">
+    <div class="home-wrap">
+      <div class="home-section-head"><h2 id="projects-title">Projects</h2><a href="{{ '/portfolio/' | relative_url }}">All projects →</a></div>
+      <div class="home-projects">
+        {% for post in site.portfolio reversed %}
+        <article><h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3><p>{{ post.excerpt | strip_html }}</p></article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="home-band home-tint" aria-labelledby="honors-title">
+    <div class="home-wrap">
+      <h2 id="honors-title">Honors &amp; Awards</h2>
+      <ul class="home-honors">
+        {% for item in site.data.home_profile.honors %}
+        <li><span>{{ item.title | escape }}</span><span class="home-date">{{ item.date | escape }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>

@@ -42,3 +42,56 @@
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Homepage */
+.academic-home { margin-top: 0; }
+.home-wrap { width: min(100% - 48px, 1040px); margin-inline: auto; }
+.home-hero { padding: 3.5rem 0; }
+.home-hero-grid { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: 2.75rem; align-items: center; }
+.home-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 35%; border-radius: 12px; }
+.home-kicker { color: var(--global-text-color-light); font-size: .85rem; font-weight: 600; margin: 0 0 .4rem; }
+.home-intro h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.045em; margin: 0 0 1rem; }
+.home-socials, .home-paper-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-socials { margin-bottom: 1.1rem; }
+.home-socials a, .home-paper-links a { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none; border-radius: 5px; font-size: .85rem; font-weight: 600; }
+.home-socials a { color: #fff; background: #294b40; padding: .42rem .75rem; }
+.home-socials a:hover { background: #376451; color: #fff; }
+.home-bio p { margin: 0 0 .8rem; line-height: 1.7; }
+.home-bio p:last-child { margin-bottom: 0; }
+.home-band { padding: 2.8rem 0; border-top: 1px solid var(--global-border-color); }
+.home-tint { background: #edf2ed; }
+[data-theme="dark"] .home-tint { background: #252e2a; }
+.home-band h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.9rem; font-weight: 500; letter-spacing: -.025em; margin: 0 0 1.4rem; }
+.home-band h3 { font-family: inherit; font-size: 1.15rem; line-height: 1.35; margin: 0 0 .35rem; }
+.home-band p { line-height: 1.65; }
+.home-interests, .home-projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.home-interests article, .home-projects article { padding: 1.15rem; border: 1px solid var(--global-border-color); border-radius: 10px; background: var(--global-bg-color); }
+.home-interests p, .home-projects p, .home-timeline-body p, .home-paper p { margin: 0; }
+.home-timeline { border-left: 2px solid var(--global-border-color); margin-left: .35rem; padding-left: 1.5rem; }
+.home-timeline-item { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 1rem; position: relative; padding: 0 0 1.65rem; }
+.home-timeline-item:last-child { padding-bottom: 0; }
+.home-timeline-item::before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: #398363; left: -1.9rem; top: .35rem; box-shadow: 0 0 0 3px var(--global-bg-color); }
+.home-date, .home-venue { font-size: .8rem; font-weight: 650; color: var(--global-text-color-light); }
+.home-initials { display: block; width: fit-content; padding: .2rem .5rem; margin-top: .5rem; border: 1px solid var(--global-border-color); border-radius: 5px; font-size: .75rem; font-weight: 700; }
+.home-org { font-weight: 600; margin-bottom: .25rem !important; }
+.home-section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.home-section-head h2 { margin: 0; }
+.home-section-head a { font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+.home-paper { padding: 1.2rem 0; border-bottom: 1px solid var(--global-border-color); }
+.home-paper:last-child { border: 0; padding-bottom: 0; }
+.home-paper h3 { margin-top: .35rem; }
+.home-paper p + p { margin-top: .45rem; }
+.home-paper-links { margin-top: .7rem; }
+.home-paper-links a { padding: .25rem .65rem; border: 1px solid var(--global-border-color); }
+.home-honors { list-style: none; margin: 0; padding: 0; }
+.home-honors li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--global-border-color); }
+@media (max-width: 760px) {
+  .home-wrap { width: calc(100% - 36px); }
+  .home-hero { padding: 2rem 0; }
+  .home-hero-grid { grid-template-columns: 1fr; gap: 1.3rem; }
+  .home-portrait { width: min(190px, 60%); }
+  .home-band { padding: 2rem 0; }
+  .home-interests, .home-projects { grid-template-columns: 1fr; }
+  .home-timeline-item { grid-template-columns: 1fr; gap: .4rem; }
+  .home-initials { display: none; }
+}
