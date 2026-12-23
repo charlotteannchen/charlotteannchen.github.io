@@ -53,11 +53,19 @@ layout: default
   <section class="home-band home-tint" aria-labelledby="publications-title">
     <div class="home-wrap">
       <div class="home-section-head"><h2 id="publications-title">Publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
-      <ul class="publication-list">
-        {% for post in site.publications reversed %}
-          {% include publication-line.html post=post %}
-        {% endfor %}
-      </ul>
+      {% for post in site.publications reversed %}
+      <article class="home-paper">
+        <p class="home-venue">{{ post.venue | escape }} · {{ post.date | date: '%Y' }}</p>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {% if post.authors %}<p>{{ post.authors | escape }}</p>{% endif %}
+        <p>{{ post.excerpt | strip_html }}</p>
+        <div class="home-paper-links">
+          {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
+          {% if post.project_url %}<a href="{{ post.project_url }}">Project</a>{% endif %}
+          {% if post.code_url %}<a href="{{ post.code_url }}">Code</a>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
     </div>
   </section>
   <section class="home-band" aria-labelledby="projects-title">

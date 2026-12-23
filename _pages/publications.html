@@ -5,12 +5,10 @@ permalink: /publications/
 author_profile: true
 ---
 
+{% include base_path %}
 {% if site.author.googlescholar %}
 <p>See also <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
 {% endif %}
-
-<ul class="publication-list">
-  {% for post in site.publications reversed %}
-    {% include publication-line.html post=post %}
-  {% endfor %}
-</ul>
+{% for post in site.publications reversed %}
+  {% include archive-single.html %}
+{% endfor %}
