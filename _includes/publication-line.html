@@ -1,0 +1,9 @@
+{% assign paper = include.post.paper_link | default: include.post.paperurl %}
+{% unless paper %}
+  {% assign paper = include.post.url | relative_url %}
+{% endunless %}
+<li class="publication-line">
+  {% if include.post.authors %}{{ include.post.authors | escape }}. {% endif %}
+  ({{ include.post.display_venue | default: include.post.venue | escape }})
+  <a href="{{ paper | escape }}"><strong><em>{{ include.post.title | escape }}</em></strong></a>.
+</li>
