@@ -1,0 +1,92 @@
+---
+layout: default
+---
+<div class="profile-home">
+  <aside class="profile-home-sidebar" aria-label="Personal profile">
+    <img class="profile-home-photo" src="{{ '/images/Profile.jpg' | relative_url }}" alt="{{ site.author.name | escape }}" width="176" height="176" fetchpriority="high">
+    <h1>{{ site.author.name | escape }}</h1>
+    <p>AI Engineer</p>
+    <p>{{ site.author.employer | escape }}</p>
+    <div class="profile-home-links" aria-label="Profile links">
+      <button type="button" id="profile-email-button" aria-label="Email" title="Email" style="color: inherit; background: none; border: 0; padding: 0; cursor: pointer; font: inherit;"><i class="fas fa-envelope" aria-hidden="true"></i></button>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin | escape }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+      <a href="https://github.com/{{ site.author.github | escape }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      <a href="{{ site.author.googlescholar | escape }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+      <a href="{{ '/cv/' | relative_url }}" aria-label="Curriculum Vitae" title="Curriculum Vitae"><i class="ai ai-cv" aria-hidden="true"></i></a>
+    </div>
+  </aside>
+  <main class="profile-home-content">
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">About Me</h2>
+      {{ content }}
+    </section>
+    <section aria-labelledby="interests-title">
+      <h2 id="interests-title">Research Interests</h2>
+      <ul class="profile-interests">
+        {% for item in site.data.home_profile.interests %}
+        <li><strong>{{ item.title | escape }}:</strong> {{ item.description | escape }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      {% assign education = site.data.home_profile.timeline | where: "type", "education" %}
+      {% for item in education %}
+        {% include home-affiliation.html name=item.organization role=item.role date=item.date logo=item.short %}
+      {% endfor %}
+    </section>
+    <section aria-labelledby="work-title">
+      <h2 id="work-title">Work Experience</h2>
+      {% assign work = site.data.home_profile.timeline | where: "type", "work" %}
+      {% for item in work %}
+        {% include home-affiliation.html name=item.organization role=item.role date=item.date logo=item.short %}
+      {% endfor %}
+    </section>
+    <section aria-labelledby="society-title">
+      <h2 id="society-title">Academic Society</h2>
+      {% for society in site.data.home_profile.societies %}
+        {% include home-affiliation.html name=society.name date=society.date logo=society.logo %}
+      {% endfor %}
+    </section>
+    <section aria-labelledby="honors-title">
+      <h2 id="honors-title">Awards &amp; Scholarships</h2>
+      <ul class="profile-honors">
+        {% for item in site.data.home_profile.honors %}
+        <li><span>{{ item.title | escape }}</span><span class="profile-date">{{ item.date | escape }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</div>
+
+<dialog id="profile-email-dialog" aria-labelledby="profile-email-title" style="border: 1px solid #b9dff5; border-radius: 12px; padding: 1.5rem; max-width: 90vw; color: #243746;">
+  <h2 id="profile-email-title" style="margin-top: 0;">Contact me</h2>
+  <p id="profile-email-address">{{ site.author.email | escape }}</p>
+  <p><a href="mailto:{{ site.author.email | escape }}">Open email app</a></p>
+  <button type="button" id="profile-email-copy">Copy email</button>
+  <button type="button" id="profile-email-close">Close</button>
+  <p id="profile-email-status" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('profile-email-dialog');
+  var button = document.getElementById('profile-email-button');
+  button.addEventListener('click', function () { dialog.showModal(); });
+  document.getElementById('profile-email-close').addEventListener('click', function () { dialog.close(); });
+  document.getElementById('profile-email-copy').addEventListener('click', async function () {
+    var address = document.getElementById('profile-email-address');
+    var status = document.getElementById('profile-email-status');
+    try {
+      await navigator.clipboard.writeText(address.textContent.trim());
+      status.textContent = 'Email copied.';
+    } catch (error) {
+      var range = document.createRange();
+      range.selectNodeContents(address);
+      var selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Select and copy the email address.';
+    }
+  });
+})();
+</script>

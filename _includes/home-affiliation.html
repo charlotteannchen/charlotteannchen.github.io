@@ -1,0 +1,10 @@
+<article class="home-affiliation">
+  <div class="home-affiliation-mark">
+    {% if include.logo %}{% include organization-logo.html key=include.logo %}{% endif %}
+  </div>
+  <div class="home-affiliation-text">
+    <h3>{{ include.name | escape }}</h3>
+    {% if include.role %}<p class="home-affiliation-role">{{ include.role | escape }}</p>{% endif %}
+    <p class="home-affiliation-date">{{ include.date | escape }}</p>
+  </div>
+</article>
