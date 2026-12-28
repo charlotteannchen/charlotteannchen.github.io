@@ -14,32 +14,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  restore:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Restore site files
-        run: |
-          if [ -f site-restore.zip ]; then
-            unzip -o site-restore.zip -x '.github/*'
-            rm site-restore.zip
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Restore portfolio source files"
-            git push origin HEAD:main
-          fi
   build:
-    needs: restore
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
