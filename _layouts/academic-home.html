@@ -48,6 +48,18 @@ layout: default
         {% include home-affiliation.html name=society.name date=society.date logo=society.logo %}
       {% endfor %}
     </section>
+    <section aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <ul class="profile-publications">
+        {% assign publications = site.publications | sort: "date" | reverse %}
+        {% for publication in publications %}
+        <li>
+          {{ publication.authors | escape }}. ({{ publication.venue | escape }}) 
+          <a href="{{ publication.paperurl | default: publication.url | relative_url }}"><strong><em>{{ publication.title | escape }}</em></strong></a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
     <section aria-labelledby="honors-title">
       <h2 id="honors-title">Awards &amp; Scholarships</h2>
       <ul class="profile-honors">
@@ -90,3 +102,4 @@ layout: default
   });
 })();
 </script>
+
